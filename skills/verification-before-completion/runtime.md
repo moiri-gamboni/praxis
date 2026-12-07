@@ -91,14 +91,15 @@ These aren't a checklist — pick the ones the change points at. A probe that fi
 
 Some failures exist only in the real environment at real scale: a CI runner's disk, an API's rate limit or throttling, gateway timeouts, a vendor's cheaper tier behaving differently, cost. Mocked tests and a single end-to-end call don't reach them. When a change crosses an external boundary (API, SDK, CLI, database, queue, LLM) or runs on infrastructure (a CI runner, a scheduled job, a deployed service), rehearse it before calling it done:
 
-- **Where:** the target environment itself (the real runner or service, the real external services), not a local stand-in.
+- **Where:** the target environment itself (the real runner or service, the real external services). When the target can't be reached before the work lands, a named stand-in built from it (a container of the target image, a copy of the database), with what it can't show stated.
+- **When:** before review, not after it: what the run breaks gets fixed inside the reviewed range. A fix made after review is driven again, and reviewed if it changes logic.
 - **What:** the integrated change end to end on a realistic slice of real data, big enough to meet the rate limits, timeouts and resource use a full run would (often one full unit of work, or 10-20% of a run), small enough to re-run.
-- **Spends:** anything paid (API calls, credits, compute) waits for the user's yes: state the estimated cost and the cap, then ask. Set the cap on the service itself where it allows one.
+- **Spends:** paid steps (API calls, credits, compute) stay within what the plan or the user's standing instructions allow; beyond that, state the estimated cost and the cap, then ask. Set the cap on the service itself where it allows one.
 - **Sends and publishes:** any step that emails, messages, posts, publishes, or writes to a shared record (Notion, a production database, a live page) runs in its dry-run mode or against a test target. With neither available, stop and ask before rehearsing; it is the destructive-path rule under Drive it, applied to the whole slice.
 - **Watch:** disk and memory, rate-limit and throttle responses, timeouts and retries, wall-clock time and cost, extrapolated to the full run.
 - **Pass:** the slice completes, its outputs hold up on a spot check, and the extrapolated full run fits its time and cost budget (the plan's acceptance criteria, or the user's). Keep the raw output and resource readings as the evidence, redacted and masked per `praxis:observe-before-model`'s capture rule.
 - **On a CI runner or deployed service:** push the integration branch (or deploy to a staging target) first; that push is part of the rehearsal, not the PR.
-- **Fail:** fix it and rehearse again. A rehearsal failure is not a reason for another review round.
+- **Fail:** fix it and rehearse again.
 
 ## Capture
 

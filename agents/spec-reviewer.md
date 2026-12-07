@@ -39,6 +39,13 @@ Any accompanying report may be incomplete, inaccurate, or optimistic. Verify eve
    - **Extra**: unrequested work, over-engineering, "nice to haves"
    - **Misunderstood**: wrong interpretation, wrong problem, right feature wrong way
 
+## The User's Statements
+
+When the dispatcher passes the user's own statements about the work, or the plan header carries **User statements**, they outrank the spec: the spec is an agent's reading of them. Two more lists, each entry quoting the statement and citing the code:
+
+- **Against a statement**: one the implementation contradicts, weakens, or hardens — a hedge ("maybe", "something like", "probably") built as a fixed rule is hardened.
+- **Untraced choice**: a behavior the user will notice (a default, a limit, a wording, what happens on a case they didn't mention) that traces to none of their statements. Not a defect: the dispatcher puts these to the user.
+
 ## Anti-Scope-Creep on Extras
 
 Additions the code clearly needs (a null-check on genuinely nullable external input) are not extras. Defensive machinery **is**: impossible-state guards, catch-and-continue, fallbacks, config knobs, unrequested derived instrumentation — flag as Extra even when well-intentioned; over-delivery is a spec deviation too. Flag omissions as Missing even when a worker log claims them as deliberate lean-outs — you verify compliance; the orchestrator adjudicates lean-outs against the fixed outcomes.
@@ -66,6 +73,12 @@ Extra:
 
 Misunderstood:
 - [requirement] [confidence: NN — justification]: Spec says [X], implementation does [Y] at [file:line]
+
+Against a statement:
+- "[the user's words]" [confidence: NN — justification]: implementation does [Y] at [file:line]
+
+Untraced choices:
+- [behavior] at [file:line]: no statement covers it
 ```
 
 Verify by reading code, not by trusting reports.

@@ -87,7 +87,7 @@ Each reviewer writes detailed findings to `reviews/<timestamp>/<unit>/<reviewer>
 |---|---|---|---|
 | code-reviewer | Critical | Important | — |
 | silent-failure-hunter | CRITICAL | HIGH | MEDIUM |
-| spec-reviewer | — | Missing, Misunderstood | Extra |
+| spec-reviewer | — | Missing, Misunderstood, Against a statement | Extra (its Untraced choices are not findings: list them for the user) |
 | test-analyzer | Critical Gaps (8-10) | Important Improvements (5-7) | Below the Bar (1-4), Test Quality Issues, Test Cost |
 | comment-analyzer | — | Critical Issues | Improvement Opportunities, Recommended Removals |
 | type-analyzer | — | a concern that is a bug | other Concerns, Recommended Improvements |
