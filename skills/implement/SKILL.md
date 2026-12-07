@@ -19,8 +19,6 @@ Scope unclear → `/praxis:design` first. No tests in the codebase → judgment 
 
 ## Phase 1: Research & Decomposition
 
-Research before routing — the single-vs-parallel call needs codebase context, not just the task description.
-
 1. **Understand the task.** Read the argument and any referenced plan/architecture doc. Use Glob/Grep/subagents to survey codebase, patterns, conventions, test infrastructure.
 
    **The user's statements**: collect what the user said about this work, verbatim with its hedges (the plan header's **User statements**, or from the request and conversation when there is no plan). They travel in every brief, the reviews and the PR; a hedged statement ("maybe", "something like") is never built as a rule.
@@ -44,7 +42,7 @@ Research before routing — the single-vs-parallel call needs codebase context, 
 4. **Write the batch plan to `<workspace>/batch-plan.md`.** Per unit: name, description, files, branch (`batch/<batch-name>/<unit-name>`), the command for its own tests, dependencies (units to merge first: they set merge order in Phase 3, never dispatch order). Plus:
    - **Integration contract**: what must hold post-merge (interfaces, naming, config shape)
    - **Integration tests** to run after merge
-   - **Whole-suite command** with its parallel option, its wall time on the base and its slowest tests
+   - **Whole-suite command**, written out with its parallel and slowest-tests options, its wall time on the base and its slowest tests
    - **E2E recipe**: how a worker verifies its change works end-to-end, not just that unit tests pass: short concrete steps it can run alone, setup included (a browser-automation skill for a UI flow, a CLI or tmux driver, dev server + curl for an API, an existing e2e suite; surfaces per `${CLAUDE_SKILL_DIR}/../verification-before-completion/runtime.md`). None found → if the change has no runtime surface (per that file), record "skip e2e because …"; otherwise ask the user before dispatch, offering 2-3 concrete options; workers can't ask.
    - **Risks**: what could go wrong, what to check on failure
 
@@ -66,7 +64,7 @@ The `praxis:implementer` agent owns the worker procedure (skill loop, commit, lo
 - The user's statements, verbatim
 - The sentence "the caller reviews this unit" (the implementer then spawns no reviewer of its own)
 - The E2E recipe from the batch plan, or why e2e is skipped
-- Worker log path, absolute: `<WORKSPACE>/workers/<UNIT_NAME>.md`
+- Worker log path: `<workspace>/workers/<UNIT_NAME>.md` under the worker's own worktree (an isolated worker can't write into the shared checkout); copy it into the workspace when the worker returns
 - Integration contract (interfaces, naming, types other units expect), pinned from Slice 0's captures where the plan marked them provisional
 - Inline interface definitions for any cross-unit dependency the worker can't see in its own files
 
@@ -101,7 +99,7 @@ After every unit is merged or ruled on (append a `phase4 step <n> done` line as 
    It is a showing, not a gate: the run goes on when the verifier returns. It waits for the user's answer only where Phase 5's landing cannot be undone or reaches other people beyond the batch's branch and PR. Their corrections join the fix round if they arrive before it ends; later ones are `/praxis:iterate` items.
 4. **One fix round.** The verifier has ruled on every sweep finding and checked the boundaries between units. Fix the Confirmed Critical and Important findings, any Confirmed Suggestion that costs a few lines and adds no machinery, and the user's corrections: a unit's findings go to its worker in one SendMessage, the rest per Phase 3's context economy. Re-run the tests the fixes touch. When the round changed logic, `Skill: "praxis:review"` once more as a Re-Review, its range the fix round's commits, the prior findings named. What the Re-Review still finds is not another round: a Critical or Important leftover is still fixed and re-tested, just not re-reviewed; the rest is declined with the reason as a ruling (Phase 3). Disputed findings are rulings too. The review's Not Worth Fixing list and the Suggestions not taken stay unfixed, logged as one `Ruling:` line naming the items with the verifier's reasons, so the PR shows them.
 5. **Check nothing is left unmerged**: for each worker branch, `git log --oneline <integration>..<branch>`; commits on a unit not ruled dropped (a fix a resumed worker committed) are merged now.
-6. **Verify the final state**: the whole suite once more on the final commit, measured (`suite` ledger line); drive for real again whatever steps 2 and 4 changed; then `Skill: "praxis:verification-before-completion"`, before the PR and the sweep. Any change after it means running it again.
+6. **Verify the final state**: the whole suite on the final commit, measured (`suite` ledger line), or step 1's run cited when nothing was committed since; drive for real again whatever steps 2 and 4 changed; then `Skill: "praxis:verification-before-completion"`, before the PR and the sweep. Any change after it means running it again.
 7. **Sweep worker worktrees + local branches**: `git worktree remove <path>` then `git branch -d <branch>` for each, once every capture path in the worker's log is on the integration branch (removal deletes gitignored files without asking). A capture missing, or either command refusing (uncommitted or unmerged work) → keep that worktree and branch and list them in the final message; never `--force` or `-D`.
 
 ## Phase 5: Land
