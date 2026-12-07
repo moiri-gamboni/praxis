@@ -31,7 +31,7 @@ The 1.1.8 constraint audit, plus constraints carried forward from the ideation f
 
 ## Decision Record
 
-Canonical source for the final presentation. A plan written without architects (design's small route) omits the matrix, Worth your input, Architect approaches, Alternatives Considered and Synthesis shape:
+Canonical source for the final presentation. A plan written without architects (design's small route) omits the matrix, Architect approaches, Alternatives Considered and Synthesis shape:
 
 - **Chosen approach**: what won and why, one paragraph.
 - **Scope**: **Already implemented** (skip if empty), **Actually new**, **Departures from brief** (drops and additions: `brief asked X → plan delivers Y → why`), **Left out (deliberately)**, skip if empty: machinery considered and not built, each with the trigger that would justify it.
