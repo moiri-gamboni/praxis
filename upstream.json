@@ -312,7 +312,7 @@
           "path": "agents/pr-test-analyzer.md"
         }
       ],
-      "adaptation": "near-copy"
+      "adaptation": "moderate"
     },
     {
       "praxis": "agents/silent-failure-hunter.md",

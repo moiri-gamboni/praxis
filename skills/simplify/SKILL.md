@@ -23,4 +23,4 @@ Run `praxis:code-simplifier` on recently modified code to improve clarity while 
 
    The agent will analyze for clarity/consistency improvements per CLAUDE.md, preserve functionality, and edit the files.
 
-3. **Verify and report.** Run the project's tests and report the result, with the files modified and, per simplification, the before/after and rationale. If the agent found nothing to simplify, say so.
+3. **Verify and report.** Run the tests the edits touch and report the result, with the files modified and, per simplification, the before/after and rationale. If the agent found nothing to simplify, say so.

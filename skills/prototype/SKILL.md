@@ -16,7 +16,7 @@ Build the first working version of something real — fast, but as a base worth 
 
 Deliberate about what lasts, ruthless about scope. Spend judgment on the choices that are expensive to reverse — stack, data model, the seams between parts — and defer everything that isn't the core: features, edge cases, polish. Minimal tech debt by construction, not by later cleanup. Lean on parallel subagents for exploration and for separable building, so the main thread stays on decisions and its context stays clean.
 
-Scale the deliberateness to the task. A one-file script with an obvious stack goes near-straight to building; a feature inside an unfamiliar codebase earns the full first two phases. Don't ceremony-up the trivial; don't wing the consequential.
+Scale the deliberateness to the task. A one-file script with an obvious stack goes near-straight to building (Phase 1.3's search still runs, briefly, unless the user waves it off); a feature inside an unfamiliar codebase earns the full first two phases. Don't ceremony-up the trivial; don't wing the consequential.
 
 ## Phase 1: Understand
 
@@ -119,7 +119,7 @@ Stop for confirmation on the consequential or hard-to-reverse. Make reversible c
 
 Build the slice to the standard a maintainer would inherit cleanly — clear structure and naming, the abstractions the scope earns and no more.
 
-- **Slice 0 first, before anything else is built: a committed end-to-end run on real input.** Real means from the live source the thing will run against, not an archive or a sample of it. At each `docs` or `assumed` boundary, `praxis:observe-before-model` — current docs, one real call captured, raw request/response logged and kept. That running version is your floor; after it you're never empty-handed. Keep it green; commit in small semantic steps.
+- **Slice 0 first, before anything else is built: a committed end-to-end run on real input.** Real means fetched from the live source the thing will run against, not an archive or an invented sample. At each `docs` or `assumed` boundary, `praxis:observe-before-model` — current docs, one real call captured, raw request/response logged and kept. That running version is your floor; after it you're never empty-handed. Keep it green; commit in small semantic steps.
 - **Parallelize the separable.** A unit with a clean contract and its own surface → a subagent, the contract handed to it inline. Coupled, shared-state, or small → one tight session. Don't split what isn't separable; don't serialize what is.
 - **TDD where Phase 2 said it pays** — failing test, minimal pass, refactor — on the core logic and contracts. Elsewhere, build and let Phase 5 carry correctness.
 - **Web UI?** It's usually the demo surface — make it credible and non-generic, not gold-plated. Load `Skill: "praxis:frontend-design"`.
@@ -144,5 +144,5 @@ Leave no junk behind from runs against live resources. Report what you checked, 
 ## Phase 6: Iterate or wrap
 
 - **Budget left** → the next slice with the most `impact × confidence ÷ time`, built to the same standard — not gold-plating a finished core.
-- **Hand over where the next session reads.** The README gets what it is and how to run it: the one-line command, the committed input, a sample of real output. `plans/<slug>.md` (kebab-case slug from the task), in the minimal form of `${CLAUDE_SKILL_DIR}/../design/plan-format.md` that `/praxis:iterate` keeps current, gets the user's statements, the Phase 2 picks and what they cost later as Resolution Log entries, so they aren't relitigated, and the assumptions and known shortcuts as `[assumed]` constraints.
+- **Hand over where the next session reads.** The README gets what it is and how to run it: the one-line command, the committed input, a sample of real output. `plans/<slug>.md` (kebab-case slug from the task), in the minimal form of `${CLAUDE_SKILL_DIR}/../design/plan-format.md` that `/praxis:iterate` keeps current, gets a Plan Header (Goal, the user's statements verbatim, Fixed outcomes), the Phase 2 picks and what they cost later as Resolution Log entries (angle: prototype), so they aren't relitigated, and the assumptions and known shortcuts as `[assumed]` Key Constraints.
 - **Report against the outcome, then land.** What the real run showed for the outcome the user asked for, what is foundation-grade and what is provisional, the assumptions made, the highest-leverage next slice, and how to try it. Land by the user's standing instructions for the repository, without asking whether to; with none, the commits stay local and the report gives the command that pushes them.
