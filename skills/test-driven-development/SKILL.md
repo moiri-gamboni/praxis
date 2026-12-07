@@ -170,7 +170,7 @@ npm test path/to/test.test.ts
 
 Confirm:
 - Test passes
-- Before calling the change done, the project's whole suite shows no failure your change caused: run its test command (`pytest`, `npm test`, `cargo test`), not just your file, even when the task named one
+- In the loop, run the tests your change touches. The project's whole suite (`pytest`, `npm test`, `cargo test`) runs once, when the change is complete, with the runner's parallel option where it has one, and must show no failure your change caused. A whole-suite run already green on this exact commit is cited (commit, command, result), not repeated
 - Output pristine (no errors, warnings)
 
 **Test fails?** Fix code, not test.
@@ -198,6 +198,14 @@ When writing or changing any test, read `writing-good-tests.md` in this skill's 
 - Assert on real behavior, never on mock behavior
 - Keep test-only code in test utilities, out of production classes
 - Understand a dependency's side effects before mocking it
+
+## What a Test Costs
+
+A test's runtime is paid on every run, by every builder, reviewer and CI job, for as long as the test lives. Fast is a property of a good test, like naming the behavior.
+
+- **Default command, default speed.** A test in the default command runs in well under a second unless the project states another budget. The usual causes of a slow one are setup, not the assertion: a fresh on-disk store, a migration run, a rendered fixture, a spawned process per test. Share that setup across tests, or use the in-memory form, and keep the assertion.
+- **Evidence is not a test.** A simulation, a soak, a production-size run or a many-seed sweep that showed the design holds is kept as an artifact, or under the runner's slow marker outside the default command, with the one small case that pins the behavior left in the default command.
+- **Measure when the whole suite runs.** Ask the runner for the slowest tests on that run (pytest: `--durations=15`; most runners have an equivalent) and report the wall time against the base's, each test you added that takes over a second, and why it has to.
 
 ## Common Rationalizations
 

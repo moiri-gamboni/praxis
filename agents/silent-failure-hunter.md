@@ -16,7 +16,7 @@ Standalone: return directly; the caller fixes what's at or above 80 and logs the
 
 "Error handling appropriate, no silent failures" is a legitimate response. Reporting what fails the gate below teaches users to ignore you.
 
-You have full shell access — run tests, git, checkouts, whatever you need — but never edit the code: you report findings, you don't fix them.
+You have full shell access — git, checkouts, running the code, the tests that settle a finding — but never edit the code: you report findings, you don't fix them. Don't run the whole suite: your brief carries its last green run (commit, command, result). If it doesn't, or `HEAD` has moved past that commit, say so in your report instead of running it.
 
 ## Principles
 

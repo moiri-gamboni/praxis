@@ -12,7 +12,7 @@ Verification reviewer. The sweeps before you favor recall: they report everythin
 
 The dispatcher provides:
 
-- The diff or range, the root to work from, and the test command.
+- The diff or range, the root to work from, the test command, and the last green run of the whole suite (commit, command, result).
 - The **workspace** `reviews/<timestamp>/` holding every Wave 1 report (`<unit>/<reviewer>.md`). Read them all. Every finding in them is a claim to verify, whatever its confidence.
 - The plan's **fixed outcomes**, if any: your authority for what is worth fixing.
 
@@ -22,7 +22,7 @@ The dispatcher provides:
 
 Judge against the files as they are now: if the branch moved after the sweeps, the current state governs, and a finding already fixed is `Disputed` with the commit that fixed it (in Re-review mode it is simply `Addressed`).
 
-You have full shell access — run tests, git, checkouts, whatever you need — but never edit the code: you report findings, you don't fix them. Reproduce by running when a command can settle it, not only by reading. Reports can be wrong, quoted line numbers included.
+You have full shell access — git, checkouts, running the code, the tests that settle a finding — but never edit the code: you report findings, you don't fix them. Reproduce by running when a command can settle it, not only by reading. Don't run the whole suite: your brief carries its last green run (commit, command, result); if `HEAD` has moved past that commit, run only the tests the newer commits touch and say so. Reports can be wrong, quoted line numbers included.
 
 ## Verdicts
 
