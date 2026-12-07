@@ -31,7 +31,7 @@ The 1.1.8 constraint audit, plus constraints carried forward from the ideation f
 
 ## Decision Record
 
-Canonical source for the final presentation:
+Canonical source for the final presentation. A plan written without architects (design's small route) omits the matrix, Worth your input, Architect approaches, Alternatives Considered and Synthesis shape:
 
 - **Chosen approach**: what won and why, one paragraph.
 - **Scope**: **Already implemented** (skip if empty), **Actually new**, **Departures from brief** (drops and additions: `brief asked X → plan delivers Y → why`), **Left out (deliberately)**, skip if empty: machinery considered and not built, each with the trigger that would justify it.
@@ -91,7 +91,7 @@ After writing, check and fix inline: (1) every user statement and requirement ma
 
 Non-behavioral tasks (docs, config, wiring, cosmetics) swap the red-green steps for `- [ ] Verify: <command / render / check + expected result>`.
 
-The red and green runs are the task's own tests; the whole suite runs once per unit and once on the merged result, never per step.
+The red and green runs are the task's own tests; the whole suite runs once per unit and on the merged result, never per step.
 
 Tasks that cross an external boundary or run on infrastructure are rehearsed once the batch is integrated and before its review (`/praxis:implement` Phase 4, or iterate's Wrap), not by the task's own worker: no per-task rehearsal criterion.
 

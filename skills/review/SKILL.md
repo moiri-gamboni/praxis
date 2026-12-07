@@ -22,7 +22,7 @@ Read the full diff for context.
 
 ## Re-Review Mode
 
-Trigger: the caller says re-review, or the range is a fix round answering findings a prior `reviews/<timestamp>/` holds. An earlier review folder alone doesn't trigger it, and an explicit range in Step 1 still sets the scope. A fix round that changed logic gets **one** Re-Review, **scoped, not fresh** (a round of wording-only fixes, in comments, docs, messages or names, gets none: read the fix diff yourself): no units and no Wave 1, because re-running the full review re-litigates settled findings and invites fabricated new ones. Dispatch `praxis:finding-verifier` once via Agent in its re-review mode: the root and test command, the fix diff as the range, the prior findings the fix round answered (from the earlier folder's `verifier.md` or `verifier-<n>.md` files; not the ones deliberately left unfixed, which would only come back Not addressed) and the report path `reviews/<new timestamp>/verifier.md`. It verdicts each prior finding Addressed or Not addressed, then sweeps the fix diff only for breakage the fix introduced. Skip Steps 2-5.
+Trigger: the caller says re-review, or the range is a fix round answering findings a prior `reviews/<timestamp>/` holds. An earlier review folder alone doesn't trigger it, and an explicit range in Step 1 still sets the scope. A fix round that changed logic gets **one** Re-Review, **scoped, not fresh** (a round of wording-only fixes, in comments, docs, messages or names, gets none: read the fix diff yourself): no units and no Wave 1, because re-running the full review re-litigates settled findings and invites fabricated new ones. Dispatch `praxis:finding-verifier` once via Agent in its re-review mode: the root and test command, the whole suite's last green run, the fix diff as the range, the prior findings the fix round answered (from the earlier folder's `verifier.md` or `verifier-<n>.md` files; not the ones deliberately left unfixed, which would only come back Not addressed) and the report path `reviews/<new timestamp>/verifier.md`. It verdicts each prior finding Addressed or Not addressed, then sweeps the fix diff only for breakage the fix introduced. Skip Steps 2-5.
 
 What it still finds, a prior finding not addressed or new breakage, is not another round: present it in Step 6's format (new findings by severity, the prior verdicts one line each) for the user, or the calling workflow, to decide, and stop. Another Re-Review or a fresh Wave 1 happens only if the user asks.
 
@@ -30,7 +30,7 @@ Otherwise continue with Step 2.
 
 ## Units Already Swept
 
-A caller that swept units as they landed (`/praxis:implement` does, one sweep per returned unit) names the `reviews/<timestamp>/` folder holding those reports. Don't sweep them again: run Steps 2-4 only for changes no sweep covered, then Step 5 over the whole range and the whole folder.
+A caller that swept units as they landed (`/praxis:implement` does, one sweep per returned unit) names the `reviews/<timestamp>/` folder holding those reports. Don't sweep them again: run Steps 2-4 only for changes no sweep covered, their reports written into that same folder, then Step 5 over the whole range and the whole folder.
 
 ## Step 2: Identify Logical Units
 
@@ -101,7 +101,7 @@ One verifier rules on every finding. Reviewer confidence gates nothing here: a f
 
 **Security filter first.** Per security finding, every severity: dispatch a fresh agent via Agent, in parallel, with only the diff, the finding, and the text of `${CLAUDE_SKILL_DIR}/security.md` from `FALSE POSITIVE FILTERING:` to the end of the file pasted into its brief. It scores the finding 1-10. The score never drops a finding: its confidence is the score × 10, below 8 it is marked below the bar with the filter's reason, and either way it reaches the verifier like any other finding.
 
-**Then dispatch `praxis:finding-verifier`** once via Agent, over all units, whenever a finding claims wrong behavior or the diff spans more than one unit (its cross-unit pass is the only look at the seams). When every finding is about wording (comments, docs, messages, names) in a single unit, rule on them yourself and skip it. Brief it with: the root, the test command, the whole suite's last green run and the range from Step 1; the review workspace `reviews/<timestamp>/` (every Wave 1 report there, below-the-bar findings included, the security filter's scores and reasons beside the security findings); the plan's fixed outcomes and the user's quoted statements when a plan exists; for a diff built as several units, the data shapes that cross between them and the scenarios that exercise more than one; whatever you briefed Wave 1 with beyond the tree (base point, data provenance); and the report path `reviews/<timestamp>/verifier.md`. A very large diff gets several verifiers in parallel, one per group of units, each told its group and writing `verifier-<n>.md`, each still reading the whole diff for the boundaries its group touches.
+**Then dispatch `praxis:finding-verifier`** once via Agent, over all units, whenever a finding claims wrong behavior or the diff spans more than one unit (its cross-unit pass is the only look at the seams). When every finding is about wording (comments, docs, messages, names) in a single unit, rule on them yourself and skip it. Brief it with: the root, the test command, the whole suite's last green run and the range from Step 1; the review workspace `reviews/<timestamp>/` (every Wave 1 report there, below-the-bar findings included, the security filter's scores and reasons beside the security findings); the user's quoted statements, and the plan's fixed outcomes when a plan exists; for a diff built as several units, the data shapes that cross between them and the scenarios that exercise more than one; whatever you briefed Wave 1 with beyond the tree (base point, data provenance); and the report path `reviews/<timestamp>/verifier.md`. A very large diff gets several verifiers in parallel, one per group of units, each told its group and writing `verifier-<n>.md`, each still reading the whole diff for the boundaries its group touches.
 
 It returns a verdict per finding: **Confirmed** (real, with quoted evidence and a severity: Critical / Important / Suggestion), **Disputed** (refuted by a quoted line or invariant), or **Not worth fixing** (real, but the scenario is unreachable or unlikely in this code's use, or the fix costs more than the failure). Then it reports the cross-unit findings (contracts, naming, duplication, shared invariants between units) and any defects its sweep found that no reviewer listed. Read `verifier.md` itself, not only the returned summary.
 
@@ -145,13 +145,16 @@ Every finding lands in your message (the user only sees what's here), once, in t
 ## Dropped (<count>)
 [spec-reviewer Missing items judged justified lean-outs (reason). User can override.]
 
+## Untraced Choices (<count>)
+[spec-reviewer's list, for the user: behavior they will notice that none of their statements covers]
+
 ## Recommended Action
 - **Fix**: Critical + Important, and any Confirmed Suggestion that costs a few lines and adds no machinery. Block merge on Critical.
 - **Rule**: Disputed findings and tradeoffs get a ruling with its reason. One goes to the user only when it collides with something they decided or asked for. Not Worth Fixing is decided already: not fixed unless the user overrides.
 - **Defer (with reason)**: out of scope, depends on unmerged work, needs unavailable input. Default to not deferring.
 ```
 
-After presenting, invoke `Skill: "praxis:verification-before-completion"` before the user acts on findings, on what the summary claims: a test result it cites comes from a command run in this review (rerun it, or mark it as a reviewer's unverified report), and the reviewed range ends at the current `HEAD` (`git rev-parse HEAD`; if it doesn't, say so in the summary).
+After presenting, invoke `Skill: "praxis:verification-before-completion"` before the user acts on findings, on what the summary claims: a test result it cites is the brief's recorded green run (commit, command, result) or a command run in this review; anything else is marked as a reviewer's unverified report, and the reviewed range ends at the current `HEAD` (`git rev-parse HEAD`; if it doesn't, say so in the summary).
 
 ## Next Step
 

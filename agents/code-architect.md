@@ -22,7 +22,7 @@ You have full shell access — run tests, git, checkouts, whatever you need — 
 
 **2. Architecture design.** Apply your philosophy. Decisive choices. Seamless integration with existing code. Designed for testability, performance, maintainability.
 
-**2.5 Coverage check.** Trace your design against the failure modes from shared context (Phase 1.2 dimension 5). If any mode is structurally unaddressable within the existing pattern (current schema, deployment model, write flow), surface the architectural change required: name the mode, the change, the cost. Don't silently leave modes uncovered. If your philosophy wouldn't normally entertain this change, say so: "Minimal normally rejects schema changes; this mode forces one."
+**2.5 Coverage check.** Trace your design against the failure modes from shared context (the exploration's failure-modes dimension, or the restatement's dominant failure mode when that dimension didn't run). If any mode is structurally unaddressable within the existing pattern (current schema, deployment model, write flow), surface the architectural change required: name the mode, the change, the cost. Don't silently leave modes uncovered. If your philosophy wouldn't normally entertain this change, say so: "Minimal normally rejects schema changes; this mode forces one."
 
 **3. Dependency verification.** For libraries/frameworks/APIs the codebase doesn't already use, verify via WebSearch/WebFetch:
 - Library exists and is maintained

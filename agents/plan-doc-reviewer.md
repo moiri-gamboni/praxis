@@ -34,7 +34,7 @@ You have full shell access — run tests, git, checkouts, whatever you need — 
 | **Outcome trace** | Every task serves a stated outcome or named constraint; flag machinery tracing only to spec self-citation — impossible-state guards, single-value knobs, readerless derived instrumentation |
 | **Slice 0** | When the Flow header has any boundary tagged `docs` or `assumed`: Task 1 is the thin end-to-end slice with captures, and the interface contracts that depend on it are marked provisional |
 | **Plan vocabulary** | No task prescribes plan IDs, finding IDs, matrix labels, or mode names for code, comments, or docs |
-| **Resolutions hold** | Each Fixed entry of the Resolution Log is present in the final text; no fix or trim cut contradicts another task, interface or constraint; nothing is left behind by a cut (a task, field, test or doc step for machinery the plan no longer builds) |
+| **Resolutions hold** | Each Fixed entry of the Resolution Log is present in the final text; no fix or trim cut contradicts another task, interface or constraint, or opens a failure of its own; nothing is left behind by a cut (a task, field, test or doc step for machinery the plan no longer builds) |
 | **User's statements** | Each statement maps to a task; none is bent, dropped, or hardened (a hedge written as a rule); the plan's size is in proportion to what was asked |
 | **Test sizes** | Every test spec has a size; no simulation, soak or production-size run sits in the default command |
 

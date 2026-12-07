@@ -19,7 +19,7 @@ NO COMPLETION CLAIMS WITHOUT FRESH VERIFICATION EVIDENCE
 
 If you haven't run the verification command after your last change, you cannot claim it passes.
 
-Fresh means after the last change, not again: a run recorded on this exact commit (commit, command, result), yours or one handed to you, is the evidence. Repeating it proves nothing new; cite it.
+Fresh means after the last change, not again: a run on this exact commit whose command and result you can read (your own, or one recorded in a log or brief) is the evidence; cite it instead of repeating it. A bare "passed" with no commit, command and result is not.
 
 ## The Gate Function
 
@@ -41,7 +41,7 @@ Skip any step = lying, not verifying
 
 | Claim | Requires | Not Sufficient |
 |-------|----------|----------------|
-| Tests pass | Test command output: 0 failures | Previous run, "should pass" |
+| Tests pass | Test command output: 0 failures | A run from before the last change, "should pass" |
 | Linter clean | Linter output: 0 errors | Partial check, extrapolation |
 | Build succeeds | Build command: exit 0 | Linter passing, logs look good |
 | Bug fixed | Test original symptom: passes | Code changed, assumed fixed |
