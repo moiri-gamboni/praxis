@@ -48,11 +48,11 @@ Research what already exists before building it, in parallel subagents — refer
 
 - maturity · fit with the environment · license & cost · lock-in · how far it extends
 
-Default leans reuse — adopting the right thing is a stronger base than rebuilding it worse — but reject a dependency that doesn't fit, and say why.
+Default leans reuse — adopting the right thing is a stronger base than rebuilding it worse — but reject a dependency that doesn't fit, and say why. Skip this step only at the user's word, or for a change inside an existing system that adds nothing a library or tool could supply; the brief says which.
 
 ### Output: Brief
 
-Capture it (scratch note or inline); it drives Phase 3 and seeds the handoff.
+Capture it (scratch note or inline); it drives Phase 3 and seeds the hand-over.
 
 ```
 - Outcome — <real result; what "good" means / the metric>
@@ -85,7 +85,7 @@ For each significant choice:
 The **minimal end-to-end path** that runs and also seats future work — the right seams, no speculative abstraction, no hacks you'd rip out. Then **ship / skip**:
 
 - **In** — the sound core.
-- **Deferred** — features, edge cases, polish, scale-hardening. Never core soundness. Each becomes a line in the handoff's "next".
+- **Deferred** — features, edge cases, polish, scale-hardening. Never core soundness. Each becomes a line in the hand-over's "next".
 
 ### 2.3 Tests (judgment, not ritual)
 
@@ -96,7 +96,7 @@ These test calls override `praxis:test-driven-development`'s default for prototy
 
 ### Output: Decision record
 
-The Choices table + the slice + the test calls. Seeds the handoff's "decisions + tradeoffs".
+The Choices table + the slice + the test calls. Seeds the hand-over's decisions.
 
 ## Phase 3: Premortem & confirm
 
@@ -119,9 +119,9 @@ Stop for confirmation on the consequential or hard-to-reverse. Make reversible c
 
 Build the slice to the standard a maintainer would inherit cleanly — clear structure and naming, the abstractions the scope earns and no more.
 
+- **Slice 0 first, before anything else is built: a committed end-to-end run on real input.** Real means from the live source the thing will run against, not an archive or a sample of it. At each `docs` or `assumed` boundary, `praxis:observe-before-model` — current docs, one real call captured, raw request/response logged and kept. That running version is your floor; after it you're never empty-handed. Keep it green; commit in small semantic steps.
 - **Parallelize the separable.** A unit with a clean contract and its own surface → a subagent, the contract handed to it inline. Coupled, shared-state, or small → one tight session. Don't split what isn't separable; don't serialize what is.
 - **TDD where Phase 2 said it pays** — failing test, minimal pass, refactor — on the core logic and contracts. Elsewhere, build and let Phase 5 carry correctness.
-- **Slice 0 first: a committed end-to-end run on real input.** At each `docs` or `assumed` boundary, `praxis:observe-before-model` — current docs, one real call captured, raw request/response logged and kept. That running version is your floor; after it you're never empty-handed. Keep it green; commit in small semantic steps.
 - **Web UI?** It's usually the demo surface — make it credible and non-generic, not gold-plated. Load `Skill: "praxis:frontend-design"`.
 
 ## Phase 5: Verify
@@ -144,11 +144,5 @@ Leave no junk behind from runs against live resources. Report what you checked, 
 ## Phase 6: Iterate or wrap
 
 - **Budget left** → the next slice with the most `impact × confidence ÷ time`, built to the same standard — not gold-plating a finished core.
-- **Handoff** — the doc that makes this a base someone can build on, written to `plans/<slug>-handoff.md` (kebab-case slug from the task):
-
-```
-- What it is + how to run — one-line command; input committed; a sample of real output
-- Decisions + tradeoffs — the Phase 2 picks and what they cost later, so they aren't relitigated
-- Solid vs provisional — what's foundation-grade, what's a known shortcut to revisit
-- Assumptions, limits, next — what you assumed, where it breaks, the highest-leverage next slice
-```
+- **Hand over where the next session reads.** The README gets what it is and how to run it: the one-line command, the committed input, a sample of real output. `plans/<slug>.md` (kebab-case slug from the task), in the minimal form of `${CLAUDE_SKILL_DIR}/../design/plan-format.md` that `/praxis:iterate` keeps current, gets the user's statements, the Phase 2 picks and what they cost later as Resolution Log entries, so they aren't relitigated, and the assumptions and known shortcuts as `[assumed]` constraints.
+- **Report against the outcome, then land.** What the real run showed for the outcome the user asked for, what is foundation-grade and what is provisional, the assumptions made, the highest-leverage next slice, and how to try it. Land by the user's standing instructions for the repository, without asking whether to; with none, the commits stay local and the report gives the command that pushes them.

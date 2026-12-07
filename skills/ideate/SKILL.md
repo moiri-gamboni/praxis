@@ -42,6 +42,8 @@ Default leans build-vs-buy in favor of buy unless there's clear reason to build.
 
 ## Conversation Shape
 
+**Ideation is a dialogue.** Its value is the user's answers. If nothing here needs one (no question about priorities, constraints or which choices they own), this isn't ideation: say so and hand over to `/praxis:design`, whose own prior-art pass and exploration cover the rest. A concept the user didn't approve is never written down as approved.
+
 **Understand first.** Check CLAUDE.md, recent commits, area files. Ask only for what code/context can't answer (priorities, external constraints, preferences) and, unless the reason is obvious, say what the answer would change. One question at a time when answers compound; batch only when questions are genuinely independent. Ask in plain text — don't use `AskUserQuestion`; ideation needs open-ended dialogue, not constrained choices.
 
 **Find out which build choices they own.** Early on, ask which choices about how it gets made (platform, language, libraries, medium) they want to make and which they hand to you. A pick you make for them goes under Key Constraints Surfaced tagged `[assumed]`, never as a `[user]` decision; when they handed it to you, quote that ("you pick") so design states it instead of re-asking.
@@ -79,6 +81,9 @@ On approval, write to `plans/<slug>-ideation.md`:
 
 ## Problem
 <2-4 sentences: what, why now, who for>
+
+## What the User Said
+<Their statements that define this work, verbatim, one per line, hedges kept. `/praxis:design` carries them into the plan.>
 
 ## Prior Art Investigated
 - **<Name>** — <2-line description>. <Maturity / fit / cost>. **Decision:** rejected / kept / adopted (reason)
