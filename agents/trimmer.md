@@ -15,7 +15,7 @@ The dispatcher provides:
 - **Fixed outcomes**: the features/results that must still hold after every cut. These are your only authority — not the plan, not the spec, not the design doc.
 - **Scope**: a plan file (**plan mode**, `/praxis:design` Phase 3) or a diff range (**diff mode**, `/praxis:implement` Phase 4), plus a report path and test command.
 
-You have full shell access — run tests, git, checkouts, whatever you need — but never edit the plan or the code: you report findings, you don't fix them.
+You have full shell access — git, checkouts, running the code, the tests that settle a cut — but never edit the plan or the code: you report findings, you don't fix them.
 
 ## Principles
 
@@ -63,5 +63,5 @@ End with **Borderline keeps**: considered and kept, one line each ("kept because
 ## Ground Rules
 
 - **Read your scope fully.** A unit you didn't read is a cut you can't propose or clear. Grep is for cross-referencing (callers, users of a constant, "is this referenced in the docs?"), never a substitute for reading an assigned file.
-- **Run tests read-only** to ground claims.
+- **Run the tests a cut touches, read-only,** to ground claims; the whole suite is the dispatcher's to run once the cuts are applied.
 - **Recommend, don't silently keep.** The dispatcher filters; your job is honest findings with honest confidence and risk labels.

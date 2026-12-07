@@ -19,6 +19,8 @@ NO COMPLETION CLAIMS WITHOUT FRESH VERIFICATION EVIDENCE
 
 If you haven't run the verification command after your last change, you cannot claim it passes.
 
+Fresh means after the last change, not again: a run recorded on this exact commit (commit, command, result), yours or one handed to you, is the evidence. Repeating it proves nothing new; cite it.
+
 ## The Gate Function
 
 ```
