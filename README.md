@@ -22,7 +22,7 @@ Per Claude Code's unified skills/commands architecture, every skill is also a sl
 
 | Skill | Trigger / Use |
 |-------|-----------------|
-| **ideate** | Auto-activates when in problem-space exploration: figuring out what to build, whether to build it, what existing solutions cover the problem |
+| **ideate** | Auto-activates when in problem-space exploration: figuring out what to build, whether to build it, what existing solutions cover the problem, or how to improve something that already exists |
 | **systematic-debugging** | Auto-activates on bugs, test failures, unexpected behavior |
 | **test-driven-development** | Auto-activates when implementing a feature or bugfix |
 | **verification-before-completion** | Auto-activates when about to claim work is complete or passing |
@@ -62,7 +62,7 @@ Agents pin `model` + `effort` frontmatter to task shape: Opus for generative and
 
 ## Design
 
-**Ideation produces a file `/praxis:design` reads.** `praxis:ideate` covers problem-space exploration (whether to build, what already exists, build-vs-buy via prior-art search). It writes `plans/<slug>-ideation.md` with problem statement, prior art investigated, alternatives considered at concept level, and key constraints. `/praxis:design` reads this as foundational context; without it, design runs a bounded prior-art pass of its own rather than skipping the question.
+**Ideation produces a file `/praxis:design` reads.** `praxis:ideate` covers problem-space exploration (whether to build, what already exists, build-vs-buy via prior-art search). It writes `plans/<slug>-ideation.md` with problem statement, prior art investigated, alternatives considered at concept level, and key constraints. When the work is improving something that exists, it first lists what the current design holds fixed (who does each step, in what order, what waits on what), because how a system works today is a fact about it and not a requirement on its replacement. `/praxis:design` reads this as foundational context; without it, design runs a bounded prior-art pass of its own rather than skipping the question.
 
 **The user's words are the reference, and the one stop is about them.** `/praxis:design` restates the goal within minutes of starting (Phase 1.1.8): each outcome beside the user's own sentence, what they will see happen, every choice their words leave open as a numbered assumption with a lean, and the constraints tagged by where they come from. The turn ends there, because a wrong reading of the request is the costliest defect a pipeline can carry and no later reviewer can see it: reviewers grade the work against a plan an agent wrote. Nothing is confirmed by silence; an unanswered item stays open on its stated lean and comes back when findings are resolved and again after the build. Until the reply comes, nothing goes out as a change to an earlier message: while a check that could alter the restatement is running, the user gets a line saying so and which answers to hold, and once it is in, the restatement again, whole. A message that only makes sense beside an earlier one leaves them deciding without the context. The statements travel verbatim in the plan header, the worker briefs, the reviews and the final report, and a hedge ("maybe", "something like") is never built as a rule. `/praxis:iterate` opens the same way, and stops only where a wrong pick would be costly to undo.
 

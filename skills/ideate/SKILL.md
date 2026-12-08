@@ -1,6 +1,6 @@
 ---
 name: ideate
-description: Use when the user is in problem-space exploration — figuring out what to build, whether to build it, or what existing solutions already address the problem. Stops before architecture/implementation planning (that's `/praxis:design`).
+description: Use when the user is in problem-space exploration — figuring out what to build, whether to build it, what existing solutions already address the problem, or how to improve something that already exists before any change is chosen. Stops before architecture/implementation planning (that's `/praxis:design`).
 ---
 
 # Ideate
@@ -67,6 +67,8 @@ Don't soften, don't hedge, don't ask to verify what you can determine. Multiple 
 **Hedges don't survive compression — preserve them explicitly.** A user musing ("probably not, but worth thinking about", "not sure", "maybe") is an **Open Question**, never a constraint. Writing a hedge into the doc in binding language is how invented contracts are born: each later phase inherits the closed form, builds machinery to satisfy it, and nobody re-derives it because nothing marks whose constraint it was. Tag every constraint's provenance in the doc (see template) and quote the user's actual words for `[user]` items.
 
 **Explore alternatives.** 2-3 high-level approaches with tradeoffs. Lead with recommendation + reasoning. Don't settle on the first workable idea.
+
+**Improving something that exists: list what it holds fixed, before proposing.** Who does each step, in what order, what waits on what, where each fact is kept. How it works today is a `[fact]` about it; that it must stay so is `[assumed]` unless the user said it, and a docstring or comment that states the boundary changes nothing. At least one alternative moves a held-fixed item (another owner for a step, a step removed), or the doc says why none can. With measurements in hand, ask what would remove the largest class of cost before asking what would make each instance cheaper. An investigation the user left running doesn't stop for approval section by section: the list and the alternatives go in its report, and the hard gate on code still holds.
 
 **Consider failure modes.** Per approach: what makes it fail? Maintenance costs? Behavior when requirements change? Proportional to complexity.
 
