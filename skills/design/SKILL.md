@@ -23,7 +23,7 @@ allowed-tools: Read, Write, Edit, Glob, Grep, Agent, Task, Skill, AskUserQuestio
 
 **Where it stops.** Design stops for the user once, at the 1.1.8 restatement: end the turn there, with the exploration already running behind it. That stop holds even where their standing instructions say not to wait on a question; only the architects wait on it. It asks again at 1.6, in one batch, for what only the user can settle. Every other presentation is a showing and the run continues. Their standing instructions govern how a decision is laid out, and every other question. Run inside a subagent, your brief must carry the user's statements verbatim (say so if it doesn't), and the stops are returns to the session that holds the user: the restatement, and any later question that could change the architecture, end "Paused at <step>; resume me with the user's answers verbatim" (resumed, read the exploration files from disk); everything else rides on its lean into the final presentation, your last return.
 
-**Size the run to the job**, and say which route you took in the restatement, so the user can change it in a word. *Small* (a handful of tasks in code this session has already read, no boundary tagged `docs` or `assumed`, no decision with real stakes): 1.1, 1.1.5 and 1.1.8, whose restatement ends the turn only when it has numbered items; then Phase 2 and the plan written directly, with no explorer wave and no architects (the Decision Record omits what they would have filled); one `praxis:red-team` pass covering fit, soundness and failure modes, resolved as 1.6 says, where the prior-art findings and the batch for the user go too; trim; closing check. *Full*: everything below. Work that `/praxis:iterate` fits doesn't get a design the user didn't ask for: say so instead.
+**Size the run to the job**, and say which route you took in the restatement, so the user can change it in a word. *Small* (a handful of tasks in code this session has already read, no boundary tagged `docs` or `assumed`, no decision with real stakes): 1.1, 1.1.5 and 1.1.8, whose restatement ends the turn only when it has numbered items; then Phase 2 and the plan written directly, with no explorer wave and no architects; one `praxis:red-team` pass covering fit, soundness and failure modes, resolved as 1.6 says, where the prior-art findings and the batch for the user go too; trim; closing check. *Full*: everything below. Work that `/praxis:iterate` fits doesn't get a design the user didn't ask for: say so instead.
 
 ## Phase 1: Architecture
 
@@ -46,7 +46,7 @@ Written within minutes, from the user's statements, the ideation file and a quic
 3. **Constraint audit**, shown to them, not only filed: each constraint the architecture bends around, tagged `[user]` (quote), `[fact]` (cite) or `[assumed]`; anything not traceable to their words or a cited fact is `[assumed]`. It becomes the plan's Key Constraints.
 4. **The route** (small or full), and for each `docs` or `assumed` boundary the observation that will pin it.
 
-Nothing is confirmed by silence. An item the reply leaves unanswered stays open: the design proceeds on its stated lean, marked `[assumed, open]` in Key Constraints, and comes back in the 1.6 batch and the build's check-in. The architects wait for the reply; the wave, the prior-art pass and read-only probes of unobserved boundaries don't.
+Nothing is confirmed by silence. An item the reply leaves unanswered stays open: the design proceeds on its stated lean, marked `[assumed, open]` in Key Constraints, and comes back in the 1.6 batch and the build's check-in. The architects wait for the reply; the wave, the prior-art pass and read-only probes of unobserved boundaries don't. Until they reply, each message to them carries the restatement whole as it stands, with what was found since in plain words, never a delta.
 
 ### 1.2 Shared Exploration Wave (runs during the stop)
 
@@ -54,7 +54,7 @@ Dispatch `praxis:code-explorer` agents in parallel, one per dimension the job ha
 
 ### 1.2.5 Synthesize Shared Context
 
-Merge into 1-2 pages: per-dimension highlights, deduped essential files (~15-20), cross-dimension findings, the prior-art findings, and a **failure-mode coverage table** (per mode: covered today? if not, what's needed). An explorer fact that asks something of the user, or contradicts the restatement or something they said, is never summarized away: it goes to them verbatim: at once, ending the turn, when it would change the architecture's shape, otherwise in the 1.6 batch.
+Merge into 1-2 pages: per-dimension highlights, deduped essential files (~15-20), cross-dimension findings, the prior-art findings, and a **failure-mode coverage table** (per mode: covered today? if not, what's needed). An explorer fact that asks something of the user, or contradicts the restatement or something they said, goes to them verbatim: at once, ending the turn, when it would change the architecture's shape, otherwise in the 1.6 batch.
 
 ### 1.2.7 Second Wave
 
