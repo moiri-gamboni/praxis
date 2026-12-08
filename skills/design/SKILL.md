@@ -46,7 +46,7 @@ Written within minutes, from the user's statements, the ideation file and a quic
 3. **Constraint audit**, shown to them, not only filed: each constraint the architecture bends around, tagged `[user]` (quote), `[fact]` (cite) or `[assumed]`; anything not traceable to their words or a cited fact is `[assumed]`. It becomes the plan's Key Constraints.
 4. **The route** (small or full), and for each `docs` or `assumed` boundary the observation that will pin it.
 
-Nothing is confirmed by silence. An item the reply leaves unanswered stays open: the design proceeds on its stated lean, marked `[assumed, open]` in Key Constraints, and comes back in the 1.6 batch and the build's check-in. The architects wait for the reply; the wave, the prior-art pass and read-only probes of unobserved boundaries don't. Until they reply, each message to them carries the restatement whole as it stands, with what was found since in plain words, never a delta.
+Nothing is confirmed by silence. An item the reply leaves unanswered stays open: the design proceeds on its stated lean, marked `[assumed, open]` in Key Constraints, and comes back in the 1.6 batch and the build's check-in. The architects wait for the reply; the wave, the prior-art pass and read-only probes of unobserved boundaries don't. Until they reply, no deltas: while a check that could change it runs, a line saying so and which answers to hold; once it is in, the restatement again, whole.
 
 ### 1.2 Shared Exploration Wave (runs during the stop)
 
