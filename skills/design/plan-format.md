@@ -26,7 +26,7 @@ The user's statements are the reference the plan, the briefs, the reviews and th
 The 1.1.8 constraint audit, plus constraints carried forward from the ideation file or an earlier plan file. Every item carries a provenance tag:
 
 - `[user]`: the user decided it; quote their words.
-- `[fact]`: verified against code or docs; cite where.
+- `[fact]`: verified against code or docs; cite where. A code comment, a docstring or an earlier plan's sentence that gives a reason is `[assumed]` until the code it describes has been read.
 - `[assumed]`: an inference or conservative default; later phases treat it as challengeable. `[assumed, open]`: put to the user and not yet answered; the plan builds on the stated lean, and the item goes back to them at the build's check-in.
 
 ## Decision Record
