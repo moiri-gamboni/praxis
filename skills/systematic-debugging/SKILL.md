@@ -189,6 +189,8 @@ You MUST complete each phase before proceeding to the next.
    - ONE change at a time
    - No "while I'm here" improvements
    - No bundled refactoring
+   - The same cause elsewhere is part of this bug, not a "while I'm here": find the other callers of the code at fault and the copies of it, and fix each or name it as left unfixed, with the reason
+   - A comment or doc saying the faulty behavior is deliberate is a claim to check against the code, never a constraint to design around
    - Before adding validation or guards beyond the fix itself, read `defense-in-depth.md` in this skill's directory
 
 3. **Verify Fix**

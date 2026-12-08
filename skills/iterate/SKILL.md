@@ -42,7 +42,7 @@ Items from a review or red-team round → invoke `Skill: "praxis:receiving-code-
 
 Any item that touches an external boundary (API, SDK, CLI/subprocess, file format, database, queue, LLM) → `Skill: "praxis:observe-before-model"` first — docs, one captured call, raw logging — then its route below.
 
-- **Bug / regression / test failure** → `Skill: "praxis:systematic-debugging"` (root cause before any fix; its 3-failed-fixes rule escalates here to a `/praxis:design` conversation, not fix #4), then `Skill: "praxis:test-driven-development"` (failing test reproducing the bug).
+- **Bug / regression / test failure** → `Skill: "praxis:systematic-debugging"` (root cause before any fix; its 3-failed-fixes rule escalates here to a `/praxis:design` conversation, not fix #4), then `Skill: "praxis:test-driven-development"` (failing test reproducing the bug). The fix covers every place the cause lives (that skill's Phase 4, step 2); a place left unfixed is named in the report with the reason.
 - **Small new behavior** → `Skill: "praxis:test-driven-development"`. If the "small" feature turns out to need contract decisions across components, stop: that's `/praxis:design` (or `/praxis:implement` if already designed).
 - **Non-behavioral item** (docs, config, rename, cleanup) → no new test (the TDD gate: a test pinning source text or shape isn't behavior); the existing suite stays green; verify by running or rendering it.
 - **Scope change** → amend the artifacts first (table below), then implement via the matching route above. A user-initiated change needs no confirmation; stop only when it collides with a prior `[user]` decision or sticky rejection — surface the collision in one line and let the user pick.
