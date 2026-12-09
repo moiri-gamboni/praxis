@@ -15,7 +15,7 @@ Decompose work, dispatch sub-agents in worktrees, review each unit once as it la
 
 ## When to use
 
-No tests in the codebase → judgment call: route through `/praxis:design` (Phase 2 covers tests) if they fit; ask when not clear-cut; otherwise proceed with what doesn't gate on tests.
+Scope unclear → `/praxis:design` first. No tests in the codebase → judgment call: route through `/praxis:design` (Phase 2 covers tests) if they fit; ask when not clear-cut; otherwise proceed with what doesn't gate on tests.
 
 ## Phase 1: Research & Decomposition
 
@@ -28,7 +28,7 @@ No tests in the codebase → judgment call: route through `/praxis:design` (Phas
    **Workspace root**: plan file at `plans/<slug>.md` → workspace at `plans/<slug>/.workspace/`. Otherwise derive a kebab-case slug from the task. Worker logs: `<workspace>/workers/<unit>.md`. Ledger: `<workspace>/progress.md`, one line per event, each starting with the time (`date +%H:%M`), in these formats: `start` (written before the survey), `integration: <branch> from <base>`, `suite <command> <wall time>` (the base's first), `dispatched <unit> (<agent id>, <branch>)`, `merged <unit> (<branch>, <merge-sha>)`, `swept <unit> (<reviews/ folder>)`, `note <what a worker found>`, `phase4 step <n> done`, `review <reviews/ folder>`, `waiting on user <for what>` and `user answered`, `Ruling: <what> — <why> — <cost if wrong>`, `pr <url>`. One ending in a `pr` line is a finished run: move it and `workers/` aside and start fresh. Any other is a run to resume from the ledger and the worker logs, never from recollection: a unit is merged only if the ledger says so, and a dispatched unit with a worker log is a return to process (Phase 3), not one to re-dispatch.
 
 2. **Route based on what you found.** Before the first dispatch on any route, create the integration branch `batch/<batch-name>-integration` (the batch name is the workspace slug) from the base and append its `integration:` line to the ledger.
-   - **Slice 0 first**: the plan's Task 1 is Slice 0, or (no plan) the task crosses a boundary whose shape nobody has observed. Dispatch it as one `praxis:implementer` (worktree) and merge it into the integration branch when it returns. Beside it go only units that touch no `docs` or `assumed` boundary and build to no provisional contract. Every other unit waits until it is merged: write or correct the batch plan's integration contract from its captures, then dispatch them. No boundary tagged `docs` or `assumed` → skip this. Slice 0 and the single-agent route get an E2E recipe too (step 4's rule).
+   - **Slice 0 first**: the plan's Task 1 is Slice 0, or (no plan) the task crosses a boundary whose shape nobody has observed. Dispatch it now as one `praxis:implementer` (worktree) and go on with steps 3-5 while it works. Phase 2's first launch takes only units that touch no unobserved boundary and build to no provisional contract. When Slice 0 returns, merge it, write or correct the batch plan's integration contract from its captures, then launch the rest. No boundary tagged `docs` or `assumed` → skip this. Slice 0 and the single-agent route get an E2E recipe too (step 4's rule).
    - **Parallel**: 2+ units, each with its own test surface, all buildable from a pinned contract. Continue with steps 3-5.
    - **Single agent**: no separable contract-able parts. Cases: wide-but-shallow refactors (rename, type change), structural reorganization, single dense file, whole-system invariant changes, or too small to orchestrate. Skip to Phase 2; spawn one `praxis:implementer` (`subagent_type: "praxis:implementer"`, `isolation: "worktree"`) with the Phase 2 prompt.
 
@@ -39,32 +39,32 @@ No tests in the codebase → judgment call: route through `/praxis:design` (Phas
 
    Two units modifying same file → merge them or define a strict contract (one owns the interface, the other consumes; document direction).
 
-4. **Write the batch plan to `<workspace>/batch-plan.md`.** Per unit: name, description, files, branch (`batch/<batch-name>/<unit-name>`), the command for its own tests, dependencies (units to merge first: they set merge order in Phase 3, never dispatch order). Plus:
+4. **Write the batch plan to `<workspace>/batch-plan.md`.** Per unit: name, description, files, branch (`batch/<batch-name>/<unit-name>`), the command for its own tests, dependencies (units to merge first: they set merge order in Phase 3, never dispatch order; only Slice 0 holds a dispatch). Plus:
    - **Integration contract**: what must hold post-merge (interfaces, naming, config shape)
    - **Integration tests** to run after merge
    - **Whole-suite command**, written out with its parallel and slowest-tests options, its wall time on the base and its slowest tests
-   - **E2E recipe**: how a worker verifies its change works end-to-end, not just that unit tests pass: short concrete steps it can run alone, setup included (a browser-automation skill for a UI flow, a CLI or tmux driver, dev server + curl for an API, an existing e2e suite; surfaces per `${CLAUDE_SKILL_DIR}/../verification-before-completion/runtime.md`). None found → if the change has no runtime surface (per that file), record "skip e2e because …"; otherwise ask the user before dispatch, offering 2-3 concrete options; workers can't ask.
+   - **E2E recipe**: how a worker verifies its change works end-to-end, not just that unit tests pass: short concrete steps it can run alone, setup included (an existing e2e suite, or a driver for the change's surface per `${CLAUDE_SKILL_DIR}/../verification-before-completion/runtime.md`). None found → if the change has no runtime surface (per that file), record "skip e2e because …"; otherwise ask the user before dispatch, offering 2-3 concrete options; workers can't ask.
    - **Risks**: what could go wrong, what to check on failure
 
 5. **Surface decisions, then proceed.** Present the batch summary inline (units, integration contract, key risks) and continue to Phase 2: the split is not a question for the user. Block for input only on genuine tradeoffs surfaced during research: decisions where no option is clearly better and the pick materially changes what gets built — present each with the options, the tradeoff, and a recommendation, before any workers dispatch. Decisions a `/praxis:design` plan already adjudicated are settled; don't re-ask them.
 
 ## Phase 2: Dispatch Workers
 
-Launch all workers in parallel, in the background where the harness allows: a single message with multiple `Agent` tool calls. Each call: `subagent_type: "praxis:implementer"`, `isolation: "worktree"`, unique `name`; append a `dispatched` line to the ledger for each.
+Launch the workers in parallel (in the two launches a Slice 0 makes, step 2), in the background where the harness allows: a single message with multiple `Agent` tool calls. Each call: `subagent_type: "praxis:implementer"`, `isolation: "worktree"`, unique `name`; append a `dispatched` line to the ledger for each.
 
-The `praxis:implementer` agent owns the worker procedure (skill loop, commit, log, audit). Your dispatch prompt provides only the unit specifics, sized to the unit (a small one gets the lines it needs, not the batch's whole context) — it must be **fully self-contained** (workers can't see your conversation or peer workers):
+The `praxis:implementer` agent owns the worker procedure (skill loop, commit, log, audit). Your dispatch prompt provides only the unit specifics, sized to the unit (a small one gets the lines it needs, not the batch's whole context; the user's statements are never cut down) — it must be **fully self-contained** (workers can't see your conversation or peer workers):
 
 - Project language, framework, test runner, conventions
 - The flow sketch, its boundary list with shape sources, and the capture paths from Slice 0
 - The plan path as an **absolute path**, with whether `plans/` is tracked — a gitignored plans directory isn't in the worker's worktree
 - Base: the integration branch (a local ref every worktree sees; the default branch would miss earlier merges)
 - Unit's goal, deliverable, files, branch (`batch/<batch-name>/<unit-name>`), acceptance criteria, and the skills the plan lists under **Skills to activate** for its tasks
-- The plan's fixed outcomes + epistemic status (outcomes, acceptance criteria, and integration contract binding; internal machinery right-sizeable with a logged deviation); its **Left out** list is not built, whatever a task step still says
+- The plan's fixed outcomes + epistemic status (outcomes, acceptance criteria, and integration contract binding; internal machinery right-sizeable with a logged deviation); its **Left out** list is not built, whatever a task step or criterion still says
 - Test commands: the unit's own tests, for the loop; the whole suite with its parallel option, its wall time on the base and its slowest tests (the implementer runs it once and reports against these)
 - The user's statements, verbatim, all of them
 - The sentence "the caller reviews this unit" (the implementer then spawns no reviewer of its own)
 - The E2E recipe from the batch plan, or why e2e is skipped
-- Worker log path: `<workspace>/workers/<UNIT_NAME>.md` under the worker's own worktree (an isolated worker can't write into the shared checkout); copy it into the workspace when the worker returns
+- Worker log path: `<workspace>/workers/<UNIT_NAME>.md` under the worker's own worktree; copy it into the workspace when the worker returns
 - Integration contract (interfaces, naming, types other units expect), pinned from Slice 0's captures where the plan marked them provisional
 - Inline interface definitions for any cross-unit dependency the worker can't see in its own files
 
@@ -74,7 +74,7 @@ Process each return as it arrives. If a worker returned blocked, partial or fail
 
 **Rulings, not stalls.** After dispatch you decide on the user's behalf: a blocked worker re-dispatched or re-scoped, a unit dropped or kept partial when no fixed outcome rides on it, a conflict the integration contract doesn't settle, a review finding, trim cut or spec gap declined. This holds inside the skills Phase 4 loads: their ask-the-user points become rulings. Log each as a `Ruling:` ledger line; Phase 5 lists every one. Stop for the user only before leaving a fixed outcome undelivered or partial, or before something that cannot be undone, spends beyond what the plan or the user allowed, or reaches other people or systems beyond the batch's branches and PR. The user's standing instructions on when to ask and how to lay out a decision govern. Never use a blocking question tool while workers are out: it freezes the thread their returns need.
 
-**Context economy.** Yours is the only context that spans the batch; compacting mid-orchestration loses whatever the ledger doesn't hold. Spend it on coordination, not code: read worker logs, not merged diffs (Phase 4's reviewers and trimmer read the code themselves), and don't re-derive what a worker already reported. The fix split, for every phase: a few obvious lines → fix inline; anything more → an agent. For a unit-scoped fix, send the finding back to the owning worker via SendMessage — it still holds the unit's context, so it writes the fix and commits, and you re-merge (its tree predates peers' merges; fine for unit-scoped work). For cross-unit fixes, or once the worker's worktree is removed (Phase 4 step 7), dispatch a fresh `praxis:implementer` (worktree, fix branch off the integration branch, self-contained brief listing the findings and saying the caller reviews this unit) and merge its branch like any unit.
+**Context economy.** Yours is the only context that spans the batch; compacting mid-orchestration loses whatever the ledger doesn't hold. Spend it on coordination, not code: read worker logs, not merged diffs (Phase 4's reviewers and trimmer read the code themselves), and don't re-derive what a worker already reported. The fix split, for every phase: a few obvious lines → fix inline; anything more → an agent. For a unit-scoped fix, send the finding back to the owning worker via SendMessage — it still holds the unit's context, so it writes the fix and commits, and you re-merge. For cross-unit fixes, or once the worker's worktree is removed (Phase 4 step 7), dispatch a fresh `praxis:implementer` (worktree, fix branch off the integration branch, self-contained brief listing the findings and saying the caller reviews this unit) and merge its branch like any unit.
 
 On worker done:
 
