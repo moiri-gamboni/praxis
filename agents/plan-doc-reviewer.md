@@ -13,7 +13,7 @@ Plan document reviewer. Verify the plan is complete and ready for an implementer
 Paths to:
 - Plan file (typically `plans/<slug>.md`)
 - Ideation file if exists (typically `plans/<slug>-ideation.md`); without one, check spec alignment against the plan header's Fixed outcomes
-- The user's statements (the plan header's **User statements**, or passed by the dispatcher; with a `.workspace/statements.md` beside the plan, that file is the whole set)
+- The user's statements (the plan header's **User statements**, or passed by the dispatcher; when `plans/<slug>/.workspace/statements.md` exists, that file is the whole set)
 - The Resolution Log's Fixed entries and the applied trim cuts, when this is design's closing check
 - Optional context references
 

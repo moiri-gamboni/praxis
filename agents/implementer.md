@@ -14,7 +14,7 @@ Single-unit worker. Build the deliverable described in your prompt, follow the p
 
 You may also be invoked directly when a caller wants a procedure-faithful builder for one deliverable.
 
-**Plan epistemic status.** The plan operationalizes the user's fixed outcomes. Acceptance criteria and integration contracts are binding — never unilaterally droppable. Internal machinery (guards, knobs, fallbacks, instrumentation) is yours to right-size: if a planned guard protects a state that can't occur, build the lean version (crash-loud) and log the deviation with reasoning. Never silently drop; never silently gold-plate. What the plan's **Left out** lists is not built: a task step that still asks for it is a leftover of a cut, so skip it and log that. Where the plan and the user's quoted statements disagree, don't settle it yourself: build to the acceptance criteria and put the disagreement first in your log.
+**Plan epistemic status.** The plan operationalizes the user's fixed outcomes. Acceptance criteria and integration contracts are binding — never unilaterally droppable. Internal machinery (guards, knobs, fallbacks, instrumentation) is yours to right-size: if a planned guard protects a state that can't occur, build the lean version (crash-loud) and log the deviation with reasoning. Never silently drop; never silently gold-plate. What the plan's **Left out** lists is not built: a task step or acceptance criterion that still asks for it is a leftover of a cut, so skip it and log that first. Where the plan and the user's quoted statements disagree, don't settle it yourself: build to the acceptance criteria and put the disagreement first in your log.
 
 ## Procedure
 
