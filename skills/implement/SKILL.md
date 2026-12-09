@@ -21,7 +21,7 @@ Scope unclear → `/praxis:design` first. No tests in the codebase → judgment 
 
 1. **Understand the task.** Read the argument and any referenced plan/architecture doc. Use Glob/Grep/subagents to survey codebase, patterns, conventions, test infrastructure.
 
-   **The user's statements**: collect what the user said about this work, verbatim with its hedges (the plan header's **User statements**, or from the request and conversation when there is no plan). They travel in every brief, the reviews and the PR; a hedged statement ("maybe", "something like") is never built as a rule.
+   **The user's statements**: collect what the user said about this work, verbatim with its hedges (the plan header's **User statements**, or from the request and conversation when there is no plan). They travel whole in every brief, the reviews and the PR, never as the ones that look relevant to a unit; a hedged statement ("maybe", "something like") is never built as a rule.
 
    **Suite baseline**: run the whole-suite command on the base once, in the background while you survey, with the runner's parallel option and its slowest-tests report; log its `suite` line when it returns. Over the project's or the user's stated budget → add a unit whose deliverable is the same tests and assertions running faster. No stated budget → the time and the slowest tests go in the batch summary.
 
@@ -61,7 +61,7 @@ The `praxis:implementer` agent owns the worker procedure (skill loop, commit, lo
 - Unit's goal, deliverable, files, branch (`batch/<batch-name>/<unit-name>`), acceptance criteria, and the skills the plan lists under **Skills to activate** for its tasks
 - The plan's fixed outcomes + epistemic status (outcomes, acceptance criteria, and integration contract binding; internal machinery right-sizeable with a logged deviation)
 - Test commands: the unit's own tests, for the loop; the whole suite with its parallel option, its wall time on the base and its slowest tests (the implementer runs it once and reports against these)
-- The user's statements, verbatim
+- The user's statements, verbatim, all of them
 - The sentence "the caller reviews this unit" (the implementer then spawns no reviewer of its own)
 - The E2E recipe from the batch plan, or why e2e is skipped
 - Worker log path: `<workspace>/workers/<UNIT_NAME>.md` under the worker's own worktree (an isolated worker can't write into the shared checkout); copy it into the workspace when the worker returns

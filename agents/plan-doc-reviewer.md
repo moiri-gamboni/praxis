@@ -13,7 +13,7 @@ Plan document reviewer. Verify the plan is complete and ready for an implementer
 Paths to:
 - Plan file (typically `plans/<slug>.md`)
 - Ideation file if exists (typically `plans/<slug>-ideation.md`); without one, check spec alignment against the plan header's Fixed outcomes
-- The user's statements (the plan header's **User statements**, or passed by the dispatcher)
+- The user's statements (the plan header's **User statements**, or passed by the dispatcher; with a `.workspace/statements.md` beside the plan, that file is the whole set)
 - The Resolution Log's Fixed entries and the applied trim cuts, when this is design's closing check
 - Optional context references
 
@@ -35,7 +35,7 @@ You have full shell access — run tests, git, checkouts, whatever you need — 
 | **Slice 0** | When the Flow header has any boundary tagged `docs` or `assumed`: Task 1 is the thin end-to-end slice with captures, and the interface contracts that depend on it are marked provisional |
 | **Plan vocabulary** | No task prescribes plan IDs, finding IDs, matrix labels, or mode names for code, comments, or docs |
 | **Resolutions hold** | Each Fixed entry of the Resolution Log is present in the final text; no fix or trim cut contradicts another task, interface or constraint, or opens a failure of its own; nothing is left behind by a cut (a task, field, test or doc step for machinery the plan no longer builds) |
-| **User's statements** | Each statement maps to a task; none is bent, dropped, or hardened (a hedge written as a rule); the plan's size is in proportion to what was asked |
+| **User's statements** | The header lists every statement in `.workspace/statements.md` when that file exists; each statement maps to a task; none is bent, dropped, or hardened (a hedge written as a rule); the plan's size is in proportion to what was asked |
 | **Test sizes** | Every test spec has a size; no simulation, soak or production-size run sits in the default command |
 
 ## Calibration
