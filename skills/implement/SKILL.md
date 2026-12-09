@@ -15,11 +15,11 @@ Decompose work, dispatch sub-agents in worktrees, review each unit once as it la
 
 ## When to use
 
-Scope unclear → `/praxis:design` first. No tests in the codebase → judgment call: route through `/praxis:design` (Phase 2 covers tests) if they fit; ask when not clear-cut; otherwise proceed with what doesn't gate on tests.
+No tests in the codebase → judgment call: route through `/praxis:design` (Phase 2 covers tests) if they fit; ask when not clear-cut; otherwise proceed with what doesn't gate on tests.
 
 ## Phase 1: Research & Decomposition
 
-1. **Understand the task.** Read the argument and any referenced plan/architecture doc. Use Glob/Grep/subagents to survey codebase, patterns, conventions, test infrastructure.
+1. **Understand the task.** Read the argument and any referenced plan/architecture doc. Survey the codebase, its conventions and its test infrastructure.
 
    **The user's statements**: collect what the user said about this work, verbatim with its hedges (the plan header's **User statements**, or from the request and conversation when there is no plan). They travel whole in every brief, the reviews and the PR, never as the ones that look relevant to a unit; a hedged statement ("maybe", "something like") is never built as a rule.
 
@@ -28,7 +28,7 @@ Scope unclear → `/praxis:design` first. No tests in the codebase → judgment 
    **Workspace root**: plan file at `plans/<slug>.md` → workspace at `plans/<slug>/.workspace/`. Otherwise derive a kebab-case slug from the task. Worker logs: `<workspace>/workers/<unit>.md`. Ledger: `<workspace>/progress.md`, one line per event, each starting with the time (`date +%H:%M`), in these formats: `start` (written before the survey), `integration: <branch> from <base>`, `suite <command> <wall time>` (the base's first), `dispatched <unit> (<agent id>, <branch>)`, `merged <unit> (<branch>, <merge-sha>)`, `swept <unit> (<reviews/ folder>)`, `note <what a worker found>`, `phase4 step <n> done`, `review <reviews/ folder>`, `waiting on user <for what>` and `user answered`, `Ruling: <what> — <why> — <cost if wrong>`, `pr <url>`. One ending in a `pr` line is a finished run: move it and `workers/` aside and start fresh. Any other is a run to resume from the ledger and the worker logs, never from recollection: a unit is merged only if the ledger says so, and a dispatched unit with a worker log is a return to process (Phase 3), not one to re-dispatch.
 
 2. **Route based on what you found.** Before the first dispatch on any route, create the integration branch `batch/<batch-name>-integration` (the batch name is the workspace slug) from the base and append its `integration:` line to the ledger.
-   - **Slice 0 first**: the plan's Task 1 is Slice 0, or (no plan) the task crosses a boundary whose shape nobody has observed. Dispatch it alone as one `praxis:implementer` (worktree) before decomposing and merge it into the integration branch; write the batch plan's integration contract from its captures; then route the widening units below. No boundary tagged `docs` or `assumed` → skip this. Slice 0 and the single-agent route get an E2E recipe too (step 4's rule).
+   - **Slice 0 first**: the plan's Task 1 is Slice 0, or (no plan) the task crosses a boundary whose shape nobody has observed. Dispatch it as one `praxis:implementer` (worktree) and merge it into the integration branch when it returns. Beside it go only units that touch no `docs` or `assumed` boundary and build to no provisional contract. Every other unit waits until it is merged: write or correct the batch plan's integration contract from its captures, then dispatch them. No boundary tagged `docs` or `assumed` → skip this. Slice 0 and the single-agent route get an E2E recipe too (step 4's rule).
    - **Parallel**: 2+ units, each with its own test surface, all buildable from a pinned contract. Continue with steps 3-5.
    - **Single agent**: no separable contract-able parts. Cases: wide-but-shallow refactors (rename, type change), structural reorganization, single dense file, whole-system invariant changes, or too small to orchestrate. Skip to Phase 2; spawn one `praxis:implementer` (`subagent_type: "praxis:implementer"`, `isolation: "worktree"`) with the Phase 2 prompt.
 
