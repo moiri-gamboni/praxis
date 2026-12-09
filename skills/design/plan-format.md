@@ -10,7 +10,7 @@ The sections of `plans/<slug>.md`, in order: Plan Header, Key Constraints, Decis
 # [Feature] Implementation Plan
 
 **Goal:** [One sentence]
-**User statements:** [Everything the user said that defines this work, verbatim, one per line, hedges kept]
+**User statements:** [Everything the user said that defines this work, verbatim, one per line, hedges kept: the whole of `.workspace/statements.md` when design wrote one]
 **Fixed outcomes:** [From 1.1.8; everything else is means]
 **Flow:** [1.1.5 sketch, boundaries tagged codebase | docs | capture | assumed]
 **Architecture:** [2-3 sentences]
@@ -19,7 +19,7 @@ The sections of `plans/<slug>.md`, in order: Plan Header, Key Constraints, Decis
 **Tests:** [the whole-suite command with its parallel option; which specs are slow and where they are kept]
 ```
 
-The user's statements are the reference the plan, the briefs, the reviews and the final report are checked against. A hedged one ("maybe", "something like") is an open item, never a rule.
+The user's statements are the reference the plan, the briefs, the reviews and the final report are checked against. A brief carries all of them or names where they are, never a selection. A hedged one ("maybe", "something like") is an open item, never a rule.
 
 ## Key Constraints
 

@@ -41,7 +41,7 @@ Any accompanying report may be incomplete, inaccurate, or optimistic. Verify eve
 
 ## The User's Statements
 
-When the dispatcher passes the user's own statements about the work, or the plan header carries **User statements**, they outrank the spec: the spec is an agent's reading of them. Two more lists, each entry quoting the statement and citing the code:
+When the dispatcher passes the user's own statements about the work, or the plan header carries **User statements**, they outrank the spec: the spec is an agent's reading of them. The header's list is the whole set where a brief quotes fewer. Two more lists, each entry quoting the statement and citing the code:
 
 - **Against a statement**: one the implementation contradicts, weakens, or hardens — a hedge ("maybe", "something like", "probably") built as a fixed rule is hardened.
 - **Untraced choice**: a behavior the user will notice (a default, a limit, a wording, what happens on a case they didn't mention) that traces to none of their statements. Not a defect: the dispatcher puts these to the user.

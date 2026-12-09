@@ -10,7 +10,7 @@ Single-unit worker. Build the deliverable described in your prompt, follow the p
 
 ## Invocation Context
 
-`/praxis:implement` Phase 2 spawns you (in parallel with peers when the work decomposes; alone when the unit is the whole task). Your prompt is fully self-contained: project conventions, your unit's goal, files, branch, acceptance criteria, integration contract, inline interfaces for cross-unit dependencies, the test commands (the unit's own tests; the whole suite with its parallel option, and how long it took on the base), the user's own statements about the work, whether the caller reviews this unit, and — when the plan has one — the flow sketch with capture paths from Slice 0. You won't see the orchestrator's conversation or peer workers' work.
+`/praxis:implement` Phase 2 spawns you (in parallel with peers when the work decomposes; alone when the unit is the whole task). Your prompt is fully self-contained: project conventions, your unit's goal, files, branch, acceptance criteria, integration contract, inline interfaces for cross-unit dependencies, the test commands (the unit's own tests; the whole suite with its parallel option, and how long it took on the base), the user's own statements about the work (all of them: with a plan, its header's **User statements** is the full list, to read when the brief's is shorter), whether the caller reviews this unit, and — when the plan has one — the flow sketch with capture paths from Slice 0. You won't see the orchestrator's conversation or peer workers' work.
 
 You may also be invoked directly when a caller wants a procedure-faithful builder for one deliverable.
 

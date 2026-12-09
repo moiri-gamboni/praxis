@@ -31,7 +31,7 @@ allowed-tools: Read, Write, Edit, Glob, Grep, Agent, Task, Skill, AskUserQuestio
 
 Require a feature description; ask if missing. Fix the kebab-case `<slug>` now (an existing `plans/*-ideation.md` for this feature supplies it; otherwise derive it from the description, the user can override); every `plans/<slug>…` path below uses it. Read `plans/<slug>-ideation.md` if present. If absent, or its Prior Art Investigated section is empty, start a bounded prior-art pass in the background (one subagent via Agent, WebSearch + Exa: canonical implementations, reference repos, documented pitfalls, libraries to adopt); it goes into the restatement if back in time, else into the 1.2.5 synthesis. Don't offer to skip it. An existing `plans/<slug>.md` from `/praxis:iterate` (fixed outcomes, tagged constraints, Resolution Log): carry its sticky rejections and `[user]` constraints forward; the new plan supersedes the file, never the user's recorded decisions.
 
-**Collect the user's statements** about the feature (the request, the ideation file's quotes, their earlier messages here), verbatim, hedges kept. They are the reference for every step below and become the plan header's **User statements**.
+**Collect the user's statements** about the feature (the request, the ideation file's quotes, their earlier messages here), verbatim, hedges kept, into `plans/<slug>/.workspace/statements.md`; append what they say later. They are the reference for every step below and become the plan header's **User statements**. Every brief names that file or carries all of it: a selection drops the statement its reader needed.
 
 ### 1.1.5 Flow Sketch
 
